@@ -8,14 +8,16 @@
     "dev:node": "node --experimental-strip-types src/node.ts",
     "dev:bun": "bun --no-install src/bun.ts",
     "dev:deno": "deno run --allow-net --allow-env --no-lock --no-remote --node-modules-dir=manual src/deno.ts",
+    "dev:worker": "wrangler dev",
     "typecheck": "tsc"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.1",
-    "hono": "^4.7.6"
+    "hono": "^4.7.7"
   },
   "devDependencies": {
     "@types/node": "^22.14.1",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "wrangler": "^4.12.0"
   }
 }

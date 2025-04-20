@@ -1,0 +1,3 @@
+name = "hello-hono-everywhere"
+main = "src/workers.ts"
+compatibility_date = "2025-04-20"

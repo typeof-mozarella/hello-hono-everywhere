@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import { getRuntimeKey } from 'hono/adapter'
 
-// TODO workers, lambda
+// TODO lambda
 export const app = new Hono()
 
 app.get('/', (c) => c.json({ hello: 'world', runtime: getRuntimeKey() }))
