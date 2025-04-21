@@ -11,7 +11,7 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src"],
+  "include": ["src", "scripts"],
   // no deno types here, deno checks that one itself
   "exclude": ["src/deno.ts"]
 }

@@ -9,6 +9,8 @@
     "dev:bun": "bun --no-install src/bun.ts",
     "dev:deno": "deno run --allow-net --allow-env --no-lock --no-remote --node-modules-dir=manual src/deno.ts",
     "dev:worker": "wrangler dev",
+    "build": "node scripts/build.mjs",
+    "invoke:lambda": "node --experimental-strip-types scripts/invoke-lambda.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
@@ -16,7 +18,9 @@
     "hono": "^4.7.7"
   },
   "devDependencies": {
+    "@types/aws-lambda": "^8.10.149",
     "@types/node": "^22.14.1",
+    "esbuild": "^0.25.2",
     "typescript": "^5.8.3",
     "wrangler": "^4.12.0"
   }
