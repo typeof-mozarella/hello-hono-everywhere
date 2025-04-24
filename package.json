@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "invoke:lambda": "node --experimental-strip-types scripts/invoke-lambda.ts",
     "client": "node --experimental-strip-types src/client.ts",
+    "startup": "node scripts/startup.mjs",
     "typecheck": "tsc"
   },
   "dependencies": {
