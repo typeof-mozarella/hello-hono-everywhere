@@ -26,7 +26,7 @@ const event = (method: string, path: string, body?: unknown): APIGatewayProxyEve
   isBase64Encoded: false,
 })
 
-for (const e of [event('GET', '/'), event('GET', '/hello/lambda'), event('POST', '/echo', { a: 1 })]) {
+for (const e of [event('GET', '/'), event('GET', '/hello/lambda'), event('POST', '/echo', { msg: 'hi' })]) {
   const res = await handler(e)
   console.log(e.requestContext.http.method, e.rawPath, res.statusCode, res.body)
 }

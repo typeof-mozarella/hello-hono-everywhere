@@ -21,3 +21,21 @@ see `scripts/startup.mjs`.
 - lambda isn't lambda. it's node importing the bundle and calling the handler with a fake function url event. no init phase, no zip, no aws.
 - bundles are esbuild, minified (`npm run build`). bun and deno just run the ts.
 - node running ts from source is the slowest of the lot, bundling it first halves it.
+
+## run
+
+```sh
+npm ci
+npm run dev:node       # :3000
+npm run dev:bun        # :3000
+npm run dev:deno       # :3000, uses the node_modules npm installed, no deno.lock
+npm run dev:worker     # wrangler dev, :8787
+npm run build && npm run invoke:lambda
+npm run client         # rpc client, API_URL defaults to http://localhost:3000
+npm run typecheck
+```
+
+Routes: `GET /`, `GET /hello/:name`, `POST /echo` with `{"msg": "..."}`. `runtime` in the responses is hono's
+`getRuntimeKey()`. lambda says `node`, which is fair.
+
+Nothing here is deployed. `scripts/deploy-lambda.sh` is a stub, workers would be `wrangler deploy` with an account I didn't bother making.
